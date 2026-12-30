@@ -1,0 +1,12 @@
+on chat:
+    set {_prefix} to player's prefix
+    if {_prefix} is not set:
+        set {_prefix} to "&7[Member] "
+    set chat format to "%{_prefix}%&f%player%&7: &f%message%"
+
+every 5 seconds:
+    loop all players:
+        set {_prefix} to loop-player's prefix
+        if {_prefix} is not set:
+            set {_prefix} to "&7[Member] "
+        set loop-player's tab list name to "%{_prefix}%&f%loop-player%"

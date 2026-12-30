@@ -1,0 +1,56 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.107.208.146
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 1798544689299
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1798573718735
+  login: 1798573203743
+money: '1.0'
+last-account-name: ItsRealHim_
+logoutlocation:
+  world: d5102742-bcf6-4145-9fd2-fd2c25539277
+  world-name: lobby
+  x: -9.241042662954845
+  y: 31.0
+  z: -5.806627137101306
+  yaw: 48.823974609375
+  pitch: 40.34999465942383
+homes:
+  sad:
+    world: e10dcddd-dba2-4e02-b433-d8804e036533
+    world-name: world
+    x: -43.879153923241596
+    y: 76.86290330360325
+    z: -26.621329725757192
+    yaw: 125.10002136230469
+    pitch: 21.000009536743164
+  home:
+    world: e10dcddd-dba2-4e02-b433-d8804e036533
+    world-name: world
+    x: -1904.6209812582356
+    y: 70.0
+    z: -573.729635367734
+    yaw: 56.850067138671875
+    pitch: -1.0499917268753052
+lastlocation:
+  world: e10dcddd-dba2-4e02-b433-d8804e036533
+  world-name: world
+  x: -23.503615873376617
+  y: 68.67647087614428
+  z: -25.087496078391673
+  yaw: -53.700199127197266
+  pitch: 34.04997253417969

@@ -1,0 +1,31 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.229.29.95
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1798574034635
+  login: 1798573820008
+money: '0'
+last-account-name: pucci_NADI
+logoutlocation:
+  world: d5102742-bcf6-4145-9fd2-fd2c25539277
+  world-name: lobby
+  x: 0.7468163052989503
+  y: 50.0
+  z: 27.426747905184666
+  yaw: 10.567138671875
+  pitch: 22.04971694946289

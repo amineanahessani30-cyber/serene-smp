@@ -1,0 +1,32 @@
+function herobrineScare(p: player):
+    apply darkness 1 to {_p} for 4 seconds
+    apply blindness 1 to {_p} for 1.5 seconds
+    apply nausea 1 to {_p} for 3 seconds
+    strike lightning effect at location of {_p}
+    play sound "entity.warden.roar" with volume 2 and pitch 0.4 to {_p}
+    play sound "entity.ghast.scream" with volume 2 and pitch 0.3 to {_p}
+    play sound "entity.enderman.scream" with volume 2 and pitch 0.4 to {_p}
+    send title "&4&lI SEE YOU" with subtitle "&c&kIII &4&lDON'T TURN AROUND &c&kIII" to {_p} for 1 second with fadein 0 ticks and fadeout 5 ticks
+    wait 18 ticks
+    strike lightning effect at location of {_p}
+    play sound "entity.ender_dragon.growl" with volume 2 and pitch 0.3 to {_p}
+    play sound "entity.wither.spawn" with volume 1.5 and pitch 0.4 to {_p}
+    send title "&0&lBEHIND &4&lYOU" with subtitle "&c&lHEROBRINE..." to {_p} for 1 second with fadein 0 ticks and fadeout 5 ticks
+    wait 18 ticks
+    strike lightning effect at location of {_p}
+    play sound "item.totem.use" with volume 2 and pitch 1 to {_p}
+    send title "&4&lHEROBRINE" with subtitle "&e&lSAVED BY TOTEM!" to {_p} for 2 seconds with fadein 0 ticks and fadeout 15 ticks
+    remove darkness from {_p}
+    remove blindness from {_p}
+
+command /herobrine <player>:
+    permission: op
+    trigger:
+        herobrineScare(arg-1)
+        send "&cSent Herobrine jumpscare to &e%arg-1%&c!" to player
+
+every 5 minutes:
+    loop all players:
+        if loop-player's world is "world":
+            chance of 10%:
+                herobrineScare(loop-player)

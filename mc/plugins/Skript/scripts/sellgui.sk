@@ -1,0 +1,87 @@
+function getSellPrice(i: item) :: number:
+    set {_t} to type of {_i}
+    if {_t} is kelp:
+        return 13
+    if {_t} is dried kelp:
+        return 20
+    if {_t} is dried kelp block:
+        return 30
+    if {_t} is sweet berries:
+        return 30
+    if {_t} is bamboo block:
+        return 13
+    if {_t} is bamboo:
+        return 1
+    if {_t} is cobblestone or cobbled deepslate or dirt or rotten flesh:
+        return 1
+    if {_t} is stone or deepslate or grass block or sand or gravel or wheat or carrot or potato or cooked beef or cooked porkchop or cooked chicken or bread or feather or melon slice:
+        return 2
+    if {_t} is bone or string or baked potato:
+        return 3
+    if {_t} is cactus or spider eye or white wool:
+        return 4
+    if {_t} is oak log or spruce log or birch log or jungle log or acacia log or dark oak log or mangrove log or cherry log or redstone or raw copper or sugar cane:
+        return 5
+    if {_t} is copper ingot or pumpkin or glowstone dust:
+        return 8
+    if {_t} is coal or obsidian or lapis lazuli or gunpowder or leather:
+        return 10
+    if {_t} is quartz:
+        return 12
+    if {_t} is ender pearl or slime ball:
+        return 15
+    if {_t} is melon:
+        return 18
+    if {_t} is raw iron:
+        return 20
+    if {_t} is iron ingot or crying obsidian or blaze rod:
+        return 25
+    if {_t} is glowstone:
+        return 32
+    if {_t} is raw gold:
+        return 35
+    if {_t} is gold ingot or golden apple:
+        return 40
+    if {_t} is end crystal:
+        return 50
+    if {_t} is ghast tear:
+        return 60
+    if {_t} is emerald or respawn anchor:
+        return 100
+    if {_t} is diamond:
+        return 150
+    if {_t} is netherite scrap:
+        return 200
+    if {_t} is totem of undying:
+        return 300
+    if {_t} is ancient debris:
+        return 500
+    if {_t} is netherite ingot:
+        return 800
+    return 0
+
+command /sell:
+    trigger:
+        set {_gui} to a new chest inventory with 6 rows named "&8&lPut Items To Sell"
+        open {_gui} to player
+        play sound "block.chest.open" with volume 0.7 and pitch 1.0 to player
+
+on inventory close:
+    if name of event-inventory is "&8&lPut Items To Sell":
+        set {_total} to 0
+        set {_sold} to 0
+        loop 54 times:
+            set {_slot} to loop-number - 1
+            set {_item} to slot {_slot} of event-inventory
+            if {_item} is not air:
+                set {_price} to getSellPrice({_item})
+                if {_price} > 0:
+                    set {_amt} to item amount of {_item}
+                    add ({_price} * {_amt}) to {_total}
+                    add {_amt} to {_sold}
+                else:
+                    give {_item} to player
+        if {_total} > 0:
+            add {_total} to player's balance
+            send "&aSold &f%{_sold}% &aitems for &e$%{_total}%&a!" to player
+            play sound "entity.experience_orb.pickup" with volume 1 and pitch 1 to player

@@ -1,0 +1,33 @@
+command /l:
+    aliases: /hub
+    trigger:
+        execute player command "lobby"
+
+command /s:
+    aliases: /surv
+    trigger:
+        execute player command "survival"
+
+command /sh:
+    trigger:
+        execute player command "shop"
+
+command /sl:
+    trigger:
+        execute player command "sell"
+
+command /h:
+    trigger:
+        execute player command "home"
+
+command /r:
+    trigger:
+        execute player command "rtp"
+
+command /t:
+    trigger:
+        execute player command "tpaccept"
+
+command /b:
+    trigger:
+        execute player command "bal"

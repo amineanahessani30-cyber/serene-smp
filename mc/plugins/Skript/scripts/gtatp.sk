@@ -1,0 +1,93 @@
+function gtaTeleport(p: player, dest: location):
+    set {_oldMode} to {_p}'s gamemode
+    set {_start} to location of {_p}
+    set {_p}'s gamemode to spectator
+    play sound "entity.warden.sonic_boom" with volume 0.5 and pitch 0.5 to {_p}
+    set {_s1} to {_start}
+    add 12 to y-coordinate of {_s1}
+    set pitch of {_s1} to 90
+    teleport {_p} to {_s1}
+    play sound "item.trident.riptide_1" with volume 0.9 and pitch 0.5 to {_p}
+    wait 12 ticks
+    set {_s2} to {_start}
+    add 28 to y-coordinate of {_s2}
+    set pitch of {_s2} to 90
+    teleport {_p} to {_s2}
+    play sound "item.trident.riptide_2" with volume 0.9 and pitch 0.5 to {_p}
+    wait 12 ticks
+    set {_s3} to {_start}
+    add 55 to y-coordinate of {_s3}
+    set pitch of {_s3} to 90
+    teleport {_p} to {_s3}
+    play sound "item.trident.riptide_3" with volume 1 and pitch 0.4 to {_p}
+    apply blindness 1 to {_p} for 1.5 seconds
+    wait 15 ticks
+    set {_d1} to {_dest}
+    add 55 to y-coordinate of {_d1}
+    set pitch of {_d1} to 90
+    teleport {_p} to {_d1}
+    play sound "entity.generic.explode" with volume 0.4 and pitch 0.6 to {_p}
+    wait 15 ticks
+    set {_d2} to {_dest}
+    add 28 to y-coordinate of {_d2}
+    set pitch of {_d2} to 90
+    teleport {_p} to {_d2}
+    play sound "item.trident.riptide_2" with volume 0.9 and pitch 1.0 to {_p}
+    wait 12 ticks
+    set {_d3} to {_dest}
+    add 12 to y-coordinate of {_d3}
+    set pitch of {_d3} to 90
+    teleport {_p} to {_d3}
+    play sound "item.trident.riptide_1" with volume 0.9 and pitch 1.3 to {_p}
+    wait 12 ticks
+    teleport {_p} to {_dest}
+    set {_p}'s gamemode to {_oldMode}
+    set {_p}'s fall distance to 0
+    apply resistance 5 to {_p} for 3 seconds
+    remove blindness from {_p}
+    play sound "entity.enderman.teleport" with volume 1 and pitch 1.1 to {_p}
+    play sound "item.armor.equip_netherite" with volume 0.7 and pitch 1.2 to {_p}
+
+command /tpa <player>:
+    trigger:
+        if arg-1 is player:
+            send "&cYou can't teleport to yourself!" to player
+            stop
+        set {tpa::%arg-1's uuid%} to player
+        set {tpa.time::%arg-1's uuid%} to 60
+        send "&aTeleport request sent to &e%arg-1%&a!" to player
+        play sound "block.amethyst_block.chime" with volume 1 and pitch 1.4 to player
+        # Notification animation + sound for target
+        play sound "block.amethyst_block.chime" with volume 1 and pitch 1.2 to arg-1
+        play sound "entity.experience_orb.pickup" with volume 0.8 and pitch 1.5 to arg-1
+        send title "" with subtitle "&b&l⚡ TPA &ffrom &e&l%player% &b&l⚡" to arg-1 for 3 seconds with fadein 5 ticks and fadeout 10 ticks
+        send action bar "&b&l[!] &e%player% &fwants to TPA! &a/tpaccept &8| &c/tpdeny" to arg-1
+        send "&8&m---------------------------------" to arg-1
+        send formatted "  &b&l⚡ TPA REQUEST &7- &e&l%player%" to arg-1
+        send formatted "  <command:/tpaccept>&a&l[✔ ACCEPT]<reset>   <command:/tpdeny>&c&l[✖ DENY]<reset>" to arg-1
+        send "&8&m---------------------------------" to arg-1
+
+command /tpaccept:
+    trigger:
+        if {tpa::%player's uuid%} is not set:
+            send "&cYou have no pending teleport requests!" to player
+            stop
+        set {_requester} to {tpa::%player's uuid%}
+        delete {tpa::%player's uuid%}
+        delete {tpa.time::%player's uuid%}
+        send "&aAccepted teleport request from &e%{_requester}%&a!" to player
+        send "&e%player% &aaccepted! Teleporting..." to {_requester}
+        play sound "entity.player.levelup" with volume 0.8 and pitch 1.5 to player
+        gtaTeleport({_requester}, location of player)
+
+command /tpdeny:
+    trigger:
+        if {tpa::%player's uuid%} is not set:
+            send "&cYou have no pending teleport requests!" to player
+            stop
+        set {_requester} to {tpa::%player's uuid%}
+        delete {tpa::%player's uuid%}
+        delete {tpa.time::%player's uuid%}
+        send "&cDenied teleport request from &e%{_requester}%&c." to player
+        send "&e%player% &cdenied your teleport request." to {_requester}
+        play sound "entity.villager.no" with volume 1 and pitch 1 to {_requester}
