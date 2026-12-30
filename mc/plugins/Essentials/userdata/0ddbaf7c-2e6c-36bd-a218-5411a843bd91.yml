@@ -1,0 +1,39 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.17.242.207
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 1798293158301
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1798574837183
+  login: 1798574558672
+money: '5.0'
+last-account-name: Serene1
+logoutlocation:
+  world: d5102742-bcf6-4145-9fd2-fd2c25539277
+  world-name: lobby
+  x: 4.848608837276801
+  y: 51.0
+  z: 2.5524646973738863
+  yaw: -119.47598266601562
+  pitch: -27.60003662109375
+lastlocation:
+  world: e10dcddd-dba2-4e02-b433-d8804e036533
+  world-name: world
+  x: -206.31117234824276
+  y: 4.0
+  z: -44.13462622154046
+  yaw: 7.499666213989258
+  pitch: 0.8999843001365662

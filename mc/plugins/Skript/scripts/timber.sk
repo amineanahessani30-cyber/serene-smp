@@ -1,0 +1,7 @@
+on break of any log:
+    if player is sneaking:
+        if player's tool is any axe:
+            set {_loc} to location of event-block
+            loop all blocks in radius 6 around {_loc}:
+                if loop-block is any log:
+                    break loop-block naturally using player's tool

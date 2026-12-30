@@ -1,0 +1,66 @@
+on first join:
+    set {kills::%player's uuid%} to 0
+    set {playtime::%player's uuid%} to 0
+
+on death of player:
+    if attacker is a player:
+        add 1 to {kills::%attacker's uuid%}
+
+every 1 minute:
+    loop all players:
+        add 1 to {playtime::%loop-player's uuid%}
+
+every 1 second:
+    loop all players:
+        if {tpa.time::%loop-player's uuid%} is set:
+            subtract 1 from {tpa.time::%loop-player's uuid%}
+            if {tpa.time::%loop-player's uuid%} <= 0:
+                delete {tpa::%loop-player's uuid%}
+                delete {tpa.time::%loop-player's uuid%}
+                send "&cTPA request expired!" to loop-player
+
+every 10 ticks:
+    add 1 to {fire.frame}
+    if {fire.frame} > 6:
+        set {fire.frame} to 1
+    if {fire.frame} is 1:
+        set {_title} to "&c&l🔥 &4&lS&c&lE&6&lR&e&lE&f&lN&e&lE &6&lS&c&lM&4&lP &c&l🔥"
+    else if {fire.frame} is 2:
+        set {_title} to "&6&l🔥 &c&lS&6&lE&e&lR&f&lE&e&lN&6&lE &c&lS&4&lM&c&lP &6&l🔥"
+    else if {fire.frame} is 3:
+        set {_title} to "&e&l🔥 &6&lS&e&lE&f&lR&e&lE&6&lN&c&lE &4&lS&c&lM&6&lP &e&l🔥"
+    else if {fire.frame} is 4:
+        set {_title} to "&f&l🔥 &e&lS&f&lE&e&lR&6&lE&c&lN&4&lE &c&lS&6&lM&e&lP &f&l🔥"
+    else if {fire.frame} is 5:
+        set {_title} to "&e&l🔥 &f&lS&e&lE&6&lR&c&lE&4&lN&c&lE &6&lS&e&lM&f&lP &e&l🔥"
+    else:
+        set {_title} to "&6&l🔥 &e&lS&6&lE&c&lR&4&lE&c&lN&6&lE &e&lS&f&lM&e&lP &6&l🔥"
+    loop all players:
+        if {kills::%loop-player's uuid%} is not set:
+            set {kills::%loop-player's uuid%} to 0
+        if {playtime::%loop-player's uuid%} is not set:
+            set {playtime::%loop-player's uuid%} to 0
+        set title of loop-player's fastboard to {_title}
+        if {tpa::%loop-player's uuid%} is set:
+            if {fire.frame} is 1 or 3 or 5:
+                set {_tpaHeader} to "&b&l⚡ TPA: &e&l%{tpa::%loop-player's uuid%}%"
+            else:
+                set {_tpaHeader} to "&f&l⚡ TPA: &6&l%{tpa::%loop-player's uuid%}%"
+            set line 14 of loop-player's fastboard to {_tpaHeader}
+            set line 13 of loop-player's fastboard to "&a/tpaccept &8| &c/tpdeny &7(%{tpa.time::%loop-player's uuid%}%s)"
+            set line 12 of loop-player's fastboard to "&b&m--------------------"
+        else:
+            clear line 14 of loop-player's fastboard
+            clear line 13 of loop-player's fastboard
+            clear line 12 of loop-player's fastboard
+        set line 11 of loop-player's fastboard to "&8&m--------------------"
+        set line 10 of loop-player's fastboard to "&fPlayer: &e%loop-player%"
+        set line 9 of loop-player's fastboard to "&fWorld: &b%loop-player's world%"
+        set line 8 of loop-player's fastboard to " "
+        set line 7 of loop-player's fastboard to "&6Money: &a%loop-player's balance%"
+        set line 6 of loop-player's fastboard to "&cKills: &f%{kills::%loop-player's uuid%}%"
+        set line 5 of loop-player's fastboard to "&dPlaytime: &f%{playtime::%loop-player's uuid%}%m"
+        set line 4 of loop-player's fastboard to "&eOnline: &a%number of all players%"
+        set line 3 of loop-player's fastboard to "&6Day: &f%now formatted as "dd/MM"%"
+        set line 2 of loop-player's fastboard to "&8&m-------------------- "
+        set line 1 of loop-player's fastboard to "&6&lplay.serene.smp"

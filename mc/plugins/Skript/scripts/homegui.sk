@@ -1,0 +1,61 @@
+command /home:
+    trigger:
+        set {_gui} to a new chest inventory with 3 rows named "&8&lYour Homes"
+        loop 3 times:
+            set {_n} to loop-number
+            set {_slot} to 9 + ({_n} * 2)
+            if {home::%player's uuid%::%{_n}%} is set:
+                set slot {_slot} of {_gui} to lime bed named "&a&lHome %{_n}%" with lore "&7Left-Click: &aTeleport", "&7Right-Click: &cDelete"
+            else:
+                set slot {_slot} of {_gui} to gray bed named "&7&lHome %{_n}% (Empty)" with lore "&7Click to set home here!"
+        open {_gui} to player
+        play sound "block.barrel.open" with volume 0.7 and pitch 1.2 to player
+
+command /sethome [<number>]:
+    trigger:
+        if player's world is "lobby":
+            send "&cYou can't set a home in the Lobby!" to player
+            stop
+        set {_n} to arg-1
+        if {_n} is not set:
+            set {_n} to 1
+        if {_n} < 1 or {_n} > 3:
+            send "&cChoose a home number between 1 and 3!" to player
+            stop
+        set {home::%player's uuid%::%{_n}%} to location of player
+        send "&aHome &e%{_n}% &aset at your current location!" to player
+        play sound "entity.experience_orb.pickup" with volume 1 and pitch 1 to player
+
+on inventory click:
+    if name of event-inventory is "&8&lYour Homes":
+        cancel event
+        set {_n} to 0
+        if event-slot is 11:
+            set {_n} to 1
+        else if event-slot is 13:
+            set {_n} to 2
+        else if event-slot is 15:
+            set {_n} to 3
+        if {_n} > 0:
+            if {home::%player's uuid%::%{_n}%} is set:
+                if click type is right mouse button:
+                    delete {home::%player's uuid%::%{_n}%}
+                    play sound "entity.item.break" with volume 0.8 and pitch 1 to player
+                    send "send "&cDeleted HomecDeleted Home &e%{_n}%&c!" to player
+                    close player's inventory
+                    execute player command "home"
+                else:
+                    close player's inventory
+                    gtaTeleport(player, {home::%player's uuid%::%{_n}%})
+                    send "&aTeleported to &eHome %{_n}%&a!" to player
+                    play sound "entity.enderman.teleport" with volume 1 and pitch 1 to player
+            else:
+                if player's world is "lobby":
+                    send "&cYou can't set a home in the Lobby!" to player
+                    close player's inventory
+                    stop
+                set {home::%player's uuid%::%{_n}%} to location of player
+                send "&aHome &e%{_n}% &aset at your current location!" to player
+                play sound "entity.experience_orb.pickup" with volume 1 and pitch 1 to player
+                close player's inventory
+                execute player command "home"

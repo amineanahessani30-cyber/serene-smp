@@ -1,0 +1,44 @@
+command /menu:
+    aliases: /m
+    trigger:
+        set {_gui} to a new chest inventory with 5 rows named "&8&l✦ Serene SMP Menu ✦"
+        loop 45 times:
+            set {_slot} to loop-number - 1
+            set slot {_slot} of {_gui} to black stained glass pane named " "
+        set slot 11 of {_gui} to grass block named "&a&lSMP Survival" with lore "&7Click to play survival!"
+        set slot 13 of {_gui} to ender eye named "&b&lLobby" with lore "&7Click to go to Lobby!"
+        set slot 15 of {_gui} to compass named "&e&lRandom TP (/rtp)" with lore "&7Teleport to a random spot!"
+        set slot 29 of {_gui} to emerald named "&a&lShop (/shop)" with lore "&7Buy PvP gear & food!"
+        set slot 31 of {_gui} to gold ingot named "&6&lSell (/sell)" with lore "&7Put items to sell!"
+        set slot 33 of {_gui} to red bed named "&d&lHomes (/home)" with lore "&7Manage your homes!"
+        set slot 44 of {_gui} to barrier named "set slot 40 of {_gui} to sunflowercset slot 40 of {_gui} to sunflowerlClose" with lore "set slot 40 of {_gui} to sunflower7Click to close menu"
+        set slot 40 of {_gui} to sunflower named "&e&lBalance: &a$%player's balance%" with lore "&7Your current money"
+        open {_gui} to player
+        play sound "block.barrel.open" with volume 0.7 and pitch 1.2 to player
+
+on inventory click:
+    if name of event-inventory is "&8&l✦ Serene SMP Menu ✦":
+        cancel event
+        if event-slot is 11:
+            close player's inventory
+            execute player command "survival"
+        else if event-slot is 13:
+            close player's inventory
+            execute player command "lobby"
+        else if event-slot is 15:
+            close player's inventory
+            execute player command "rtp"
+        else if event-slot is 29:
+            close player's inventory
+            execute player command "shop"
+        else if event-slot is 31:
+            close player's inventory
+            execute player command "sell"
+        else if event-slot is 33:
+            close player's inventory
+            execute player command "home"
+        else if event-slot is 44:
+            close player's inventory
+            play sound "ui.button.click" with volume 1 and pitch 0.8 to player
+        else if event-slot is 40:
+            play sound "entity.experience_orb.pickup" with volume 1 and pitch 1 to player

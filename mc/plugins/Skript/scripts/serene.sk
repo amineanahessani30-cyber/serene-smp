@@ -1,0 +1,106 @@
+options:
+    lobby: lobby
+    smp: world
+
+function giveLobbyCompass(p: player):
+    clear {_p}'s inventory
+    set slot 4 of {_p}'s inventory to compass named "&6&lServer Selector" with lore "&7Right-click to choose a server!"
+
+function saveSmpData(p: player):
+    if {_p}'s world is "{@smp}":
+        set {smp.loc::%{_p}'s uuid%} to location of {_p}
+        clear {smp.inv::%{_p}'s uuid%::*}
+        loop 41 times:
+            set {_slot} to loop-number - 1
+            set {smp.inv::%{_p}'s uuid%::%{_slot}%} to slot {_slot} of {_p}'s inventory
+
+function loadSmpData(p: player):
+    clear {_p}'s inventory
+    loop 41 times:
+        set {_slot} to loop-number - 1
+        if {smp.inv::%{_p}'s uuid%::%{_slot}%} is set:
+            set slot {_slot} of {_p}'s inventory to {smp.inv::%{_p}'s uuid%::%{_slot}%}
+
+on join:
+    wait 2 ticks
+    if player's world is "{@smp}":
+        saveSmpData(player)
+    gtaTeleport(player, spawn of world "{@lobby}")
+    send title "&6&lWelcome to" with subtitle "&b&lSerene SMP" to player for 3 seconds with fadein 10 ticks and fadeout 10 ticks
+    play sound "item.armor.equip_netherite" with volume 1 and pitch 1 to player
+    play sound "ui.toast.challenge_complete" with volume 0.8 and pitch 1 to player
+    giveLobbyCompass(player)
+
+on quit:
+    if player's world is "{@smp}":
+        saveSmpData(player)
+
+on drop:
+    if player's world is "{@lobby}":
+        cancel event
+
+on inventory click:
+    if name of event-inventory is "&8&lSerene SMP Menu":
+        cancel event
+        if event-slot is 11:
+            close player's inventory
+            execute player command "survival"
+        else if event-slot is 15:
+            close player's inventory
+            execute player command "lobby"
+    else if player's world is "{@lobby}":
+        if event-item is compass named "&6&lServer Selector":
+            cancel event
+
+on right click:
+    if player's world is "{@lobby}":
+        if name of player's tool is "&6&lServer Selector":
+            cancel event
+            set {_gui} to a new chest inventory with 3 rows named "&8&lSerene SMP Menu"
+            set slot 11 of {_gui} to grass block named "&a&lSMP Survival" with lore "&7Click to play survival!"
+            set slot 15 of {_gui} to ender eye named "&b&lLobby" with lore "&7Click to return to Lobby!"
+            open {_gui} to player
+            play sound "ui.button.click" with volume 1 and pitch 1.2 to player
+
+command /lobby:
+    trigger:
+        if player's world is "{@smp}":
+            saveSmpData(player)
+        gtaTeleport(player, spawn of world "{@lobby}")
+        giveLobbyCompass(player)
+        send "&aTeleported to &bLobby&a!" to player
+
+command /survival:
+    aliases: /smp
+    trigger:
+        if player's world is "{@smp}":
+            send "&cYou are already in SMP!" to player
+            stop
+        if {smp.loc::%player's uuid%} is set:
+            gtaTeleport(player, {smp.loc::%player's uuid%})
+        else:
+            gtaTeleport(player, spawn of world "{@smp}")
+        wait 2 ticks
+        loadSmpData(player)
+        send "&aTeleported to &bSMP Survival&a!" to player
+
+on break:
+    if player's world is "lobby":
+        if player is not op:
+            cancel event
+            send "&cYou can't break blocks in the Lobby!" to player
+
+on place:
+    if player's world is "lobby":
+        if player is not op:
+            cancel event
+            send "&cYou can't place blocks in the Lobby!" to player
+
+on damage:
+    if victim's world is "lobby":
+        cancel event
+
+on damage:
+    if victim is a player:
+        if victim's world is "lobby":
+            cancel event

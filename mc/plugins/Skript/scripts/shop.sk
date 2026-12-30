@@ -1,0 +1,78 @@
+function buyItem(p: player, item: item, price: number, name: text):
+    if {_p}'s balance >= {_price}:
+        remove {_price} from {_p}'s balance
+        give {_item} to {_p}
+        send "&aBought &f%{_name}% &afor &e$%{_price}%&a!" to {_p}
+        play sound "entity.experience_orb.pickup" with volume 1 and pitch 1 to {_p}
+    else:
+        send "&cYou need &e$%{_price}% &cto buy &f%{_name}%&c!" to {_p}
+        play sound "entity.villager.no" with volume 1 and pitch 1 to {_p}
+
+function openAmountMenu(p: player, item: item, unitPrice: number, displayName: text):
+    set {shop.item::%{_p}'s uuid%} to {_item}
+    set {shop.price::%{_p}'s uuid%} to {_unitPrice}
+    set {shop.name::%{_p}'s uuid%} to {_displayName}
+    set {_gui} to a new chest inventory with 3 rows named "&8&lBuy %{_displayName}%"
+    set slot 10 of {_gui} to 1 of {_item} named "&e&lBuy 1x" with lore "&7Price: &a$%{_unitPrice}%"
+    set slot 12 of {_gui} to 16 of {_item} named "&e&lBuy 16x" with lore "&7Price: &a$%{_unitPrice} * 16%"
+    set slot 14 of {_gui} to 32 of {_item} named "&e&lBuy 32x" with lore "&7Price: &a$%{_unitPrice} * 32%"
+    set slot 16 of {_gui} to 64 of {_item} named "&e&lBuy 64x" with lore "&7Price: &a$%{_unitPrice} * 64%"
+    set slot 22 of {_gui} to barrier named "&c&lBack" with lore "&7Return to shop"
+    open {_gui} to {_p}
+    play sound "ui.button.click" with volume 0.8 and pitch 1.2 to {_p}
+
+command /shop:
+    trigger:
+        set {_gui} to a new chest inventory with 3 rows named "&8&lSerene SMP Shop"
+        set slot 10 of {_gui} to end crystal named "&d&lEnd Crystal" with lore "&7Unit Price: &e$15", "&7Click to choose amount!"
+        set slot 11 of {_gui} to obsidian named "&5&lObsidian" with lore "&7Unit Price: &e$8", "&7Click to choose amount!"
+        set slot 12 of {_gui} to respawn anchor named "&5&lRespawn Anchor" with lore "&7Unit Price: &e$125", "&7Click to choose amount!"
+        set slot 13 of {_gui} to glowstone named "&e&lGlowstone" with lore "&7Unit Price: &e$12", "&7Click to choose amount!"
+        set slot 14 of {_gui} to totem of undying named "&6&lTotem of Undying" with lore "&7Unit Price: &e$1500", "&7Click to choose amount!"
+        set slot 15 of {_gui} to golden apple named "&e&lGolden Apple" with lore "&7Unit Price: &e$60", "&7Click to choose amount!"
+        set slot 16 of {_gui} to cooked beef named "&c&lSteak" with lore "&7Unit Price: &e$3", "&7Click to choose amount!"
+        set slot 21 of {_gui} to ender pearl named "&3&lEnder Pearl" with lore "&7Unit Price: &e$25", "&7Click to choose amount!"
+        set slot 23 of {_gui} to bottle o' enchanting named "&a&lXP Bottle" with lore "&7Unit Price: &e$18", "&7Click to choose amount!"
+        open {_gui} to player
+        play sound "block.chest.open" with volume 0.7 and pitch 1.2 to player
+
+on inventory click:
+    if name of event-inventory is "&8&lSerene SMP Shop":
+        cancel event
+        if event-slot is 10:
+            openAmountMenu(player, end crystal, 15, "End Crystal")
+        else if event-slot is 11:
+            openAmountMenu(player, obsidian, 8, "Obsidian")
+        else if event-slot is 12:
+            openAmountMenu(player, respawn anchor, 125, "Respawn Anchor")
+        else if event-slot is 13:
+            openAmountMenu(player, glowstone, 12, "Glowstone")
+        else if event-slot is 14:
+            openAmountMenu(player, totem of undying, 1500, "Totem of Undying")
+        else if event-slot is 15:
+            openAmountMenu(player, golden apple, 60, "Golden Apple")
+        else if event-slot is 16:
+            openAmountMenu(player, cooked beef, 3, "Steak")
+        else if event-slot is 21:
+            openAmountMenu(player, ender pearl, 25, "Ender Pearl")
+        else if event-slot is 23:
+            openAmountMenu(player, bottle o' enchanting, 18, "XP Bottle")
+    else if name of event-inventory contains "&8&lBuy ":
+        cancel event
+        if event-slot is 22:
+            execute player command "shop"
+            stop
+        set {_amt} to 0
+        if event-slot is 10:
+            set {_amt} to 1
+        else if event-slot is 12:
+            set {_amt} to 16
+        else if event-slot is 14:
+            set {_amt} to 32
+        else if event-slot is 16:
+            set {_amt} to 64
+        if {_amt} > 0:
+            set {_item} to {shop.item::%player's uuid%}
+            set {_price} to {shop.price::%player's uuid%} * {_amt}
+            set {_name} to "%{shop.name::%player's uuid%}% x%{_amt}%"
+            buyItem(player, {_amt} of {_item}, {_price}, {_name})
